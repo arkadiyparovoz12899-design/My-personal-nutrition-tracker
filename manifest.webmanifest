@@ -1,0 +1,10 @@
+{
+  "name": "Питание — личный трекер",
+  "short_name": "Питание",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e1310",
+  "theme_color": "#101512",
+  "lang": "ru",
+  "icons": []
+}

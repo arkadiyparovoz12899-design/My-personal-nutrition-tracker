@@ -1,155 +1,22 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101512">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Питание">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Питание — личный трекер</title>
-<style>
-:root{color-scheme:dark;--bg:#0e1310;--panel:#171f1a;--panel2:#202b24;--line:#2c3930;--txt:#f2f5f1;--muted:#a4b0a7;--green:#9be2a9;--orange:#ffc77a;--red:#ff8c83}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom))}
-main{max-width:620px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.brand{font-size:23px;font-weight:800;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.date{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px 10px;color:var(--txt)}
-h2{font-size:17px;margin:22px 0 12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0}.hero{background:linear-gradient(145deg,#1d3024,#17221b);border-color:#385342}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.big{font-size:32px;font-weight:800;letter-spacing:-1px}.small{font-size:12px;color:var(--muted)}.pill{font-size:12px;padding:6px 9px;border-radius:20px;background:#29372d;color:var(--green)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);padding:12px;border-radius:14px}.metric b{display:block;font-size:20px;margin-top:4px}.bar{height:7px;background:#303b33;border-radius:20px;overflow:hidden;margin-top:9px}.fill{height:100%;background:var(--green);border-radius:20px;width:0%}.tabs{position:fixed;bottom:0;left:0;right:0;background:#111813ee;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.tabrow{width:min(620px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 3px;border-radius:12px;font-size:11px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{background:#26372b;color:var(--green)}.screen{display:none}.screen.active{display:block}button,.btn{border:0;border-radius:13px;padding:12px 14px;background:var(--green);color:#102015;font-weight:750;font-size:14px;cursor:pointer}.btn.secondary,button.secondary{background:#29352d;color:var(--txt);border:1px solid var(--line)}button.danger{background:#442b29;color:#ffc1ba}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#101712;color:var(--txt);border-radius:12px;padding:12px;font:inherit;min-width:0}input[type=file]{padding:9px}input[type=number]{appearance:textfield}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.entry{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.thumb{width:54px;height:54px;object-fit:cover;border-radius:11px;background:var(--panel2)}.entrymain{flex:1;min-width:0}.entrytitle{font-weight:700;overflow-wrap:anywhere}.entrymeta{font-size:12px;color:var(--muted);margin-top:4px}.entryright{text-align:right;font-size:13px;white-space:nowrap}.notice{font-size:12px;color:var(--muted);line-height:1.45;background:#202a23;padding:12px;border-radius:12px}.rating{font-size:20px;font-weight:800;margin:6px 0}.good{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}.hidden{display:none!important}.sectionhead{display:flex;justify-content:space-between;align-items:center}.sectionhead h2{margin-bottom:8px}.empty{text-align:center;padding:25px 10px;color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.tag{display:inline-block;padding:4px 7px;border-radius:8px;background:#2b352e;color:#b8c8bc;font-size:11px;margin:3px 4px 0 0}
-</style>
-</head>
-<body>
-<main>
-<header class="top">
- <div><div class="brand">Питание<span style="color:var(--green)">.</span></div><div class="sub">Личный трекер без самообмана</div></div>
- <input id="day" class="date" type="date" style="width:auto">
-</header>
-
-<section id="home" class="screen active">
- <div class="card hero">
-  <div class="row"><span class="muted">Итог за выбранный день</span><span class="pill" id="dayCount">0 записей</span></div>
-  <div class="big" id="totalKcal">0 <span class="small">ккал</span></div>
-  <div class="small" id="kcalTargetText">Цель по калориям не задана</div>
-  <div class="bar"><div class="fill" id="kcalBar"></div></div>
-  <div class="grid" style="margin-top:14px">
-   <div class="metric"><span class="small">Белки</span><b id="pVal">0 г</b><div class="bar"><div class="fill" id="pBar"></div></div></div>
-   <div class="metric"><span class="small">Жиры</span><b id="fVal">0 г</b><div class="bar"><div class="fill" id="fBar"></div></div></div>
-   <div class="metric"><span class="small">Углеводы</span><b id="cVal">0 г</b><div class="bar"><div class="fill" id="cBar"></div></div></div>
-   <div class="metric"><span class="small">Клетчатка</span><b id="fiberVal">0 г</b><div class="bar"><div class="fill" id="fiberBar"></div></div></div>
-  </div>
- </div>
- <div class="card">
-  <div class="row"><b>Оценка дня</b><span class="tag" id="confidence">По введённым данным</span></div>
-  <div class="rating warn" id="rating">Пока недостаточно данных</div>
-  <div class="muted" id="ratingText">Добавь съеденное, чтобы получить честную оценку.</div>
- </div>
- <div class="sectionhead"><h2>Записи за день</h2><button class="secondary" onclick="showScreen('add')">＋ Добавить</button></div>
- <div class="card" id="entries"><div class="empty">Пока нет записей. Добавь первый приём пищи.</div></div>
-</section>
-
-<section id="add" class="screen">
- <h2>Добавить еду или продукт</h2>
- <div class="card">
-  <div class="field"><label>Название блюда / продукта</label><input id="name" placeholder="Например: гречка с курицей"></div>
-  <div class="formgrid">
-   <div class="field"><label>Приём пищи</label><select id="meal"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option><option>Продукт в магазине</option></select></div>
-   <div class="field"><label>Вес порции, г (необязательно)</label><input id="weight" type="number" min="0" placeholder="250"></div>
-  </div>
-  <div class="formgrid">
-   <div class="field"><label>Калории, ккал</label><input id="kcal" type="number" min="0" placeholder="0"></div>
-   <div class="field"><label>Белки, г</label><input id="protein" type="number" min="0" step=".1" placeholder="0"></div>
-   <div class="field"><label>Жиры, г</label><input id="fat" type="number" min="0" step=".1" placeholder="0"></div>
-   <div class="field"><label>Углеводы, г</label><input id="carbs" type="number" min="0" step=".1" placeholder="0"></div>
-   <div class="field"><label>Клетчатка, г</label><input id="fiber" type="number" min="0" step=".1" placeholder="0"></div>
-   <div class="field"><label>Сахара, г</label><input id="sugar" type="number" min="0" step=".1" placeholder="неизвестно"></div>
-   <div class="field"><label>Соль, г</label><input id="salt" type="number" min="0" step=".1" placeholder="неизвестно"></div>
-   <div class="field"><label>Насыщенные жиры, г</label><input id="satfat" type="number" min="0" step=".1" placeholder="неизвестно"></div>
-  </div>
-  <div class="field"><label>Фото блюда / этикетки</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" class="hidden" style="width:100%;max-height:210px;object-fit:contain;border-radius:12px;background:#0a0e0b"></div>
-  <div class="notice">Фото прикрепляется к записи. В этой версии значения БЖУ нужно ввести вручную по этикетке или после оценки порции. Автоматическое распознавание ИИ ещё не подключено — приложение не будет выдумывать цифры.</div>
-  <div class="field"><label>Заметка (состав, масло, соус и т. п.)</label><textarea id="notes" rows="2" placeholder="Например: жарено на 1 ч. л. масла"></textarea></div>
-  <div class="actions"><button onclick="saveEntry()">Сохранить запись</button><button class="secondary" onclick="clearForm()">Очистить</button></div>
- </div>
-</section>
-
-<section id="report" class="screen">
- <h2>Отчёт и история</h2>
- <div class="card">
-  <div class="row"><b>Настроить ориентиры</b><span class="tag">Изменяемые</span></div>
-  <div class="formgrid">
-   <div class="field"><label>Белок, г/день</label><input id="goalP" type="number" value="140"></div>
-   <div class="field"><label>Калории, ккал/день</label><input id="goalK" type="number" placeholder="не задано"></div>
-   <div class="field"><label>Жиры, г/день</label><input id="goalF" type="number" value="70"></div>
-   <div class="field"><label>Углеводы, г/день</label><input id="goalC" type="number" value="250"></div>
-   <div class="field"><label>Клетчатка, г/день</label><input id="goalFiber" type="number" value="25"></div>
-  </div>
-  <button onclick="saveGoals()">Сохранить ориентиры</button>
-  <p class="tiny">Белок 140 г — стартовый ориентир, а не медицинское назначение. Калорийность не задана автоматически: её лучше определить отдельно с учётом активности и динамики веса.</p>
- </div>
- <div class="card">
-  <b>Сводка выбранного дня</b>
-  <div id="reportText" class="muted" style="margin-top:10px;line-height:1.7">Добавь записи для отчёта.</div>
- </div>
- <div class="card">
-  <b>Данные</b>
-  <p class="muted">Записи хранятся локально в браузере этого устройства. Очистка данных Safari может удалить дневник.</p>
-  <div class="actions"><button class="secondary" onclick="exportData()">Экспорт JSON</button><button class="danger" onclick="clearAll()">Удалить все записи</button></div>
- </div>
-</section>
-
-<section id="guide" class="screen">
- <h2>Правила честной оценки</h2>
- <div class="card">
-  <b>Что приложение считает «вредным»</b>
-  <p class="muted">Не ставит продукту общий ярлык только по одному ингредиенту. Отдельно отслеживает сахар, соль, насыщенные жиры, клетчатку и белок. Добавки оцениваются по конкретному веществу и дозе, а не по самому факту наличия «Е».</p>
-  <div class="tag">Белок</div><div class="tag">Клетчатка</div><div class="tag">Соль</div><div class="tag">Сахар</div><div class="tag">Насыщенные жиры</div>
- </div>
- <div class="card">
-  <b>Ограничения оценки по фото</b>
-  <p class="muted">По фотографии трудно точно определить граммовку, масло внутри блюда, жирность мяса и состав соуса. Для точности взвешивай порцию и фотографируй этикетку целиком, включая таблицу на 100 г.</p>
- </div>
- <div class="card">
-  <b>Следующий этап</b>
-  <p class="muted">Подключить защищённый серверный ИИ-модуль для распознавания блюд, этикеток и состава. Секретный API-ключ нельзя хранить прямо в приложении на iPhone.</p>
- </div>
-</section>
-</main>
-<nav class="tabs"><div class="tabrow">
- <button class="tab active" data-screen="home" onclick="showScreen('home')"><span>◫</span>Сегодня</button>
- <button class="tab" data-screen="add" onclick="showScreen('add')"><span>＋</span>Добавить</button>
- <button class="tab" data-screen="report" onclick="showScreen('report')"><span>▤</span>Отчёт</button>
- <button class="tab" data-screen="guide" onclick="showScreen('guide')"><span>ⓘ</span>Правила</button>
-</div></nav>
-<script>
-const $=id=>document.getElementById(id);
-const DBKEY='foodcoach_entries_v1', GKEY='foodcoach_goals_v1';
-let entries=JSON.parse(localStorage.getItem(DBKEY)||'[]');
-let goals=JSON.parse(localStorage.getItem(GKEY)||'{"p":140,"f":70,"c":250,"fiber":25,"k":null}');
-let photoData='';
-const today=()=>new Date().toLocaleDateString('en-CA');
-$('day').value=today();
-function selected(){return $('day').value||today()}
-function num(id){return Math.max(0,Number($(id).value)||0)}
-function showScreen(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===s));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.screen===s));if(s==='report')render();window.scrollTo(0,0)}
-$('day').addEventListener('change',render);
-$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f){photoData='';$('preview').classList.add('hidden');return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,700/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.65);$('preview').src=photoData;$('preview').classList.remove('hidden')};im.src=r.result};r.readAsDataURL(f)});
-function clearForm(){['name','weight','kcal','protein','fat','carbs','fiber','sugar','salt','satfat','notes'].forEach(id=>$(id).value='');$('photo').value='';photoData='';$('preview').classList.add('hidden')}
-function saveEntry(){const name=$('name').value.trim();if(!name){alert('Введи название продукта или блюда.');return}const e={id:Date.now(),date:selected(),name,meal:$('meal').value,weight:num('weight'),kcal:num('kcal'),p:num('protein'),f:num('fat'),c:num('carbs'),fiber:num('fiber'),sugar:num('sugar'),salt:num('salt'),satfat:num('satfat'),notes:$('notes').value.trim(),photo:photoData};entries.push(e);localStorage.setItem(DBKEY,JSON.stringify(entries));clearForm();showScreen('home');render()}
-function sum(list,key){return list.reduce((a,x)=>a+(Number(x[key])||0),0)}
-function fmt(n){return Math.round(n*10)/10}
-function render(){const list=entries.filter(e=>e.date===selected());const totals={kcal:sum(list,'kcal'),p:sum(list,'p'),f:sum(list,'f'),c:sum(list,'c'),fiber:sum(list,'fiber'),sugar:sum(list,'sugar'),salt:sum(list,'salt'),satfat:sum(list,'satfat')};$('totalKcal').innerHTML=fmt(totals.kcal)+' <span class="small">ккал</span>';$('dayCount').textContent=list.length+' записей';$('pVal').textContent=fmt(totals.p)+' г';$('fVal').textContent=fmt(totals.f)+' г';$('cVal').textContent=fmt(totals.c)+' г';$('fiberVal').textContent=fmt(totals.fiber)+' г';
- const pct=(v,g)=>g?Math.min(100,v/g*100):0;$('pBar').style.width=pct(totals.p,goals.p)+'%';$('fBar').style.width=pct(totals.f,goals.f)+'%';$('cBar').style.width=pct(totals.c,goals.c)+'%';$('fiberBar').style.width=pct(totals.fiber,goals.fiber)+'%';$('kcalBar').style.width=pct(totals.kcal,goals.k)+'%';$('kcalTargetText').textContent=goals.k?'Цель: '+goals.k+' ккал':'Цель по калориям не задана';
- let rating='Пока недостаточно данных',desc='Добавь съеденное, чтобы получить честную оценку.',cls='warn';
- if(list.length){let pRatio=goals.p?totals.p/goals.p:1;let energyOK=!goals.k||(totals.kcal>=goals.k*.85&&totals.kcal<=goals.k*1.1);if(pRatio>=.9&&energyOK){rating='Хорошо';desc='Белок близок к цели'+(goals.k?'; калорийность в заданном диапазоне.':'.');cls='good'}else if(pRatio>=.65){rating='Удовлетворительно';desc='Есть отклонения: '+(pRatio<.9?'не добран белок. ':'')+(!energyOK?'калорийность вне заданного диапазона.':'');cls='warn'}else{rating='Плохо';desc='Белка заметно меньше установленного ориентира. Не пытайся исправить это голоданием или чрезмерной тренировкой.';cls='bad'}if(list.length<3){desc+=' Учти: день заполнен не полностью — оценка предварительная.'}}
- $('rating').textContent=rating;$('rating').className='rating '+cls;$('ratingText').textContent=desc;
- $('entries').innerHTML=list.length?list.map(e=>`<div class="entry">${e.photo?`<img class="thumb" src="${e.photo}">`:'<div class="thumb" style="display:grid;place-items:center">🍽️</div>'}<div class="entrymain"><div class="entrytitle">${esc(e.name)}</div><div class="entrymeta">${esc(e.meal)}${e.weight?' · '+e.weight+' г':''}</div><div class="entrymeta">Б ${fmt(e.p)} · Ж ${fmt(e.f)} · У ${fmt(e.c)}</div></div><div class="entryright"><b>${fmt(e.kcal)}</b><div class="tiny">ккал</div><button class="danger" style="padding:5px 8px;margin-top:5px" onclick="removeEntry(${e.id})">×</button></div></div>`).join(''):'<div class="empty">Пока нет записей. Добавь первый приём пищи.</div>';
- $('reportText').innerHTML=`Калории: <b>${fmt(totals.kcal)} ккал</b><br>Белки: <b>${fmt(totals.p)} / ${goals.p} г</b><br>Жиры: <b>${fmt(totals.f)} / ${goals.f} г</b><br>Углеводы: <b>${fmt(totals.c)} / ${goals.c} г</b><br>Клетчатка: <b>${fmt(totals.fiber)} / ${goals.fiber} г</b><br>Сахара: ${fmt(totals.sugar)} г · Соль: ${fmt(totals.salt)} г · Насыщенные жиры: ${fmt(totals.satfat)} г`;
-}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101812"><title>FoodCoach</title><link rel="manifest" href="manifest.webmanifest"><style>
+:root{color-scheme:dark;--bg:#0d1410;--panel:#17231b;--muted:#a9b8ad;--line:#304337}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f7f3;font:16px -apple-system,Arial,sans-serif}header{padding:20px;background:#101812;border-bottom:1px solid var(--line)}h1{margin:0 0 5px}main{max-width:720px;margin:auto;padding:14px 14px 80px}.sub,.muted,small{color:var(--muted);font-size:13px}.tabs,.actions,.row{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);border-radius:12px;background:#203126;color:white;padding:12px;font-weight:600}button.primary{background:#a6dcb1;color:#102016;border:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#101a13;padding:12px;border-radius:12px}.metric b{display:block;font-size:22px;margin-top:5px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1711;color:white;margin:6px 0 12px;font-size:16px}.row>*{flex:1;min-width:120px}.hidden{display:none!important}.foodrow{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px}.note{background:#302817;border:1px solid #6c5529;padding:12px;border-radius:12px;color:#f5dfac;font-size:13px}#reader{width:100%;overflow:hidden}footer{position:fixed;bottom:0;left:0;right:0;background:#101812;padding:9px;display:flex;justify-content:center;gap:8px;border-top:1px solid var(--line)}footer button{flex:1;max-width:160px}
+</style></head><body><header><h1>🥗 FoodCoach</h1><div class="sub">Личный дневник питания · бесплатные источники</div></header><main>
+<div class="tabs"><button data-tab="today">Сегодня</button><button data-tab="scan">Сканировать</button><button data-tab="add">Добавить</button></div>
+<section id="today"><div class="card"><h2>Итог за день</h2><div class="grid"><div class="metric">Калории<b id="kcal">0 ккал</b></div><div class="metric">Белки<b id="protein">0 г</b></div><div class="metric">Жиры<b id="fat">0 г</b></div><div class="metric">Углеводы<b id="carbs">0 г</b></div></div><p id="rating">Пока нет записей.</p></div><div class="card"><h2>Что съедено</h2><div id="entries">Записей пока нет.</div></div><div class="card"><h2>Ориентиры</h2><div class="row"><label>Ккал<input id="goalKcal" type="number" value="2300"></label><label>Белок, г<input id="goalProtein" type="number" value="140"></label></div><button id="saveGoals" class="primary">Сохранить</button></div></section>
+<section id="scan" class="hidden"><div class="card"><h2>Штрихкод</h2><p class="muted">Поиск состава через Open Food Facts.</p><div id="reader"></div><div class="actions"><button id="startScan" class="primary">Включить камеру</button><button id="stopScan">Остановить</button></div><label>Или введи код вручную</label><input id="barcode" placeholder="Штрихкод" inputmode="numeric"><button id="lookup" class="primary">Найти продукт</button><div id="productResult"></div></div>
+<div class="card"><h2>Считать этикетку</h2><p class="muted">OCR распознаёт текст в браузере. Цифры нужно проверить.</p><input id="labelPhoto" type="file" accept="image/*" capture="environment"><button id="ocr" class="primary">Распознать текст</button><textarea id="ocrText" rows="7" placeholder="Распознанный текст появится здесь"></textarea></div></section>
+<section id="add" class="hidden"><div class="card"><h2>Добавить продукт</h2><label>Название</label><input id="name" placeholder="Например, творог 5%"><div class="row"><label>Граммы<input id="grams" type="number" value="100"></label><label>Ккал/100 г<input id="c100" type="number"></label></div><div class="row"><label>Белки/100 г<input id="p100" type="number" step=".1"></label><label>Жиры/100 г<input id="f100" type="number" step=".1"></label></div><div class="row"><label>Углеводы/100 г<input id="b100" type="number" step=".1"></label><label>Сахара/100 г<input id="s100" type="number" step=".1"></label></div><button id="addFood" class="primary">Добавить в дневник</button></div><div class="card"><h2>Фото блюда</h2><p class="muted">Фото можно сохранить, но автоматическое распознавание блюда в бесплатной версии пока не реализовано.</p><input type="file" accept="image/*" capture="environment" id="mealPhoto"><div id="photoPreview"></div></div></section>
+<div class="note">Честное ограничение: бесплатный OCR читает этикетку, а штрихкод ищет продукт в открытой базе. Он не распознаёт состав готового блюда и не определяет точный вес порции. Не будем выдавать догадки за точные данные.</div></main><footer><button data-tab="today">📊 День</button><button data-tab="scan">📷 Сканер</button><button data-tab="add">＋ Добавить</button></footer>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script>
+const $=x=>document.getElementById(x);let data=JSON.parse(localStorage.getItem('fc_entries')||'[]'),goals=JSON.parse(localStorage.getItem('fc_goals')||'{"kcal":2300,"protein":140}'),scanner=null;$('goalKcal').value=goals.kcal;$('goalProtein').value=goals.protein;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function removeEntry(id){if(confirm('Удалить эту запись?')){entries=entries.filter(e=>e.id!==id);localStorage.setItem(DBKEY,JSON.stringify(entries));render()}}
-function saveGoals(){goals={p:num('goalP')||140,f:num('goalF'),c:num('goalC'),fiber:num('goalFiber'),k:num('goalK')||null};localStorage.setItem(GKEY,JSON.stringify(goals));render();alert('Ориентиры сохранены.')}
-function exportData(){const blob=new Blob([JSON.stringify({entries,goals},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='foodcoach-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function clearAll(){if(confirm('Точно удалить все записи? Это действие нельзя отменить.')){entries=[];localStorage.removeItem(DBKEY);render()}}
-$('goalP').value=goals.p;$('goalF').value=goals.f;$('goalC').value=goals.c;$('goalFiber').value=goals.fiber;$('goalK').value=goals.k||'';
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
-</script>
-</body></html>
+function render(){let t=data.reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,f:a.f+x.f,b:a.b+x.b}),{k:0,p:0,f:0,b:0});$('kcal').textContent=Math.round(t.k)+' ккал';$('protein').textContent=t.p.toFixed(1)+' г';$('fat').textContent=t.f.toFixed(1)+' г';$('carbs').textContent=t.b.toFixed(1)+' г';$('entries').innerHTML=data.length?data.map((x,i)=>`<div class="foodrow"><div><b>${esc(x.name)}</b><br><small>${x.grams} г · Б ${x.p.toFixed(1)} / Ж ${x.f.toFixed(1)} / У ${x.b.toFixed(1)}</small></div><div>${Math.round(x.k)} ккал<br><button data-del="${i}">Удалить</button></div></div>`).join(''):'Записей пока нет.';$('entries').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{data.splice(+b.dataset.del,1);save()});$('rating').textContent=data.length?(t.p>=goals.protein?'Белок достигнут. Оцени также общую калорийность и разнообразие.':`Белка ${Math.round(t.p)} г из ориентира ${goals.protein} г.`):'Пока нет записей.'}
+function save(){localStorage.setItem('fc_entries',JSON.stringify(data));render()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});
+$('saveGoals').onclick=()=>{goals={kcal:+$('goalKcal').value||2300,protein:+$('goalProtein').value||140};localStorage.setItem('fc_goals',JSON.stringify(goals));render();alert('Сохранено')};
+$('addFood').onclick=()=>{let g=+$('grams').value||0;if(!$('name').value.trim()||g<=0){alert('Укажи название и граммы');return}let q=g/100;data.push({name:$('name').value,grams:g,k:(+$('c100').value||0)*q,p:(+$('p100').value||0)*q,f:(+$('f100').value||0)*q,b:(+$('b100').value||0)*q});save();alert('Добавлено')};
+async function lookup(code){$('productResult').textContent='Ищу…';try{let r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');let j=await r.json();if(j.status!==1)throw Error('Не найдено в базе');let p=j.product,n=p.nutriments||{},v={k:n['energy-kcal_100g']??(n.energy_100g? n.energy_100g/4.184:0),p:n.proteins_100g||0,f:n.fat_100g||0,b:n.carbohydrates_100g||0};$('productResult').innerHTML=`<h3>${esc(p.product_name||'Название неизвестно')}</h3><p>${esc(p.brands||'')}</p><p>На 100 г: ${Math.round(v.k)} ккал · Б ${v.p} · Ж ${v.f} · У ${v.b}</p><button id="useProduct" class="primary">Перенести в дневник</button>`;$('useProduct').onclick=()=>{$('name').value=p.product_name||'Продукт';$('c100').value=Math.round(v.k);$('p100').value=v.p;$('f100').value=v.f;$('b100').value=v.b;document.querySelector('[data-tab="add"]').click()}}catch(e){$('productResult').textContent=e.message}}
+$('lookup').onclick=()=>lookup($('barcode').value.trim());$('startScan').onclick=async()=>{try{scanner=new Html5Qrcode('reader');await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:130}},c=>{$('barcode').value=c;scanner.stop().catch(()=>{});lookup(c)},()=>{})}catch(e){alert('Нет доступа к камере. Разреши доступ Safari или введи код вручную.')}};$('stopScan').onclick=()=>scanner?.stop().catch(()=>{});
+$('ocr').onclick=async()=>{let f=$('labelPhoto').files[0];if(!f){alert('Сначала выбери фото этикетки');return}$('ocrText').value='Распознаю…';try{let r=await Tesseract.recognize(f,'rus+eng');$('ocrText').value=r.data.text}catch(e){$('ocrText').value='Ошибка распознавания. Сделай фото чётче.'}};
+$('mealPhoto').onchange=e=>{let f=e.target.files[0];if(f){let u=URL.createObjectURL(f);$('photoPreview').innerHTML=`<img src="${u}" style="max-width:100%;border-radius:12px">`}};if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+</script></body></html>

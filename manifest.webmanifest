@@ -1,10 +1,8 @@
 {
-  "name": "Питание — личный трекер",
-  "short_name": "Питание",
+  "name": "FoodCoach — дневник питания",
+  "short_name": "FoodCoach",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0e1310",
-  "theme_color": "#101512",
-  "lang": "ru",
-  "icons": []
+  "background_color": "#0d1410",
+  "theme_color": "#101812"
 }
